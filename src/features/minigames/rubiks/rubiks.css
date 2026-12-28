@@ -1,0 +1,27 @@
+/* Rubik's cube page: toolbar, the cube (rendered small and scaled up with hard pixels), hover arrows, help line */
+.rk-app { height: 100%; display: flex; flex-direction: column; gap: 0; outline: none; }
+.rk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px; border-bottom: var(--px) solid var(--c-border); }
+.rk-stage { position: relative; flex: 1; min-height: 300px; overflow: hidden; touch-action: none; }
+@media (max-width: 560px) { .rk-stage { min-height: min(115vw, 62vh); } .rk-help { font-size: .8rem; } }
+.rk-mount { position: absolute; inset: 0; cursor: grab; }
+.rk-mount:active { cursor: grabbing; }
+.rk-canvas { display: block; width: 100% !important; height: 100% !important; image-rendering: pixelated; }
+.rk-note { position: absolute; top: 10px; left: 10px; }
+
+.rk-arrows { position: absolute; inset: 0; pointer-events: none; }
+.rk-arrow {
+  position: absolute; transform: translate(-50%, -50%) rotate(var(--rot)); pointer-events: auto;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; cursor: pointer;
+  background: transparent; filter: drop-shadow(2px 2px 0 rgba(27, 16, 34, .45));
+  animation: rk-pop .12s steps(2);
+}
+.rk-arrow svg { width: 100%; height: 100%; display: block; }
+.rk-arrow:hover, .rk-arrow:focus-visible { filter: drop-shadow(2px 2px 0 rgba(27, 16, 34, .45)) brightness(1.1); outline: none; }
+.rk-arrow:hover svg rect[fill='#fff'], .rk-arrow:focus-visible svg rect[fill='#fff'] { fill: #ffe27a; }
+.rk-arrow:active { transform: translate(-50%, -50%) rotate(var(--rot)) scale(.88); }
+@keyframes rk-pop { 0% { opacity: 0; } }
+
+.rk-help { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: var(--px) solid var(--c-border); font-size: .85rem; }
+.rk-help-icon { flex: none; width: 22px; height: 22px; }
+.rk-help-icon svg { width: 100%; height: 100%; }
+[data-reduced-motion='true'] .rk-arrow { animation: none; }

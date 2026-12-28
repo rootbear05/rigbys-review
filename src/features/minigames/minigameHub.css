@@ -1,0 +1,51 @@
+/* Minigame hub: arcade-cabinet cards in the same pixel style as the game-show stage. */
+.mg-hub { --P: 4px; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 18px; max-width: 1180px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.mg-hub-head h2 { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: .08em; }
+.mg-hub-head p { margin: 0; }
+.mg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 22px; }
+.mg-hub-head { text-align: center; }
+
+.mg-cab {
+  display: flex; flex-direction: column; margin: var(--P);
+  background: var(--c-window);
+  box-shadow:
+    0 calc(-1 * var(--P)) 0 var(--c-outline), 0 var(--P) 0 var(--c-outline),
+    calc(-1 * var(--P)) 0 0 var(--c-outline), var(--P) 0 0 var(--c-outline),
+    0 calc(3 * var(--P)) 0 rgba(0, 0, 0, .14);
+  transition: transform .12s steps(2);
+}
+.mg-cab.open:hover { transform: translateY(calc(-1 * var(--P))); }
+
+.mg-screen {
+  position: relative; display: grid; place-items: center; height: 150px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .08) 0 2px, transparent 2px 4px),
+    var(--cab);
+  box-shadow: inset 0 calc(-1 * var(--P)) 0 var(--c-outline), inset var(--P) var(--P) 0 rgba(255, 255, 255, .35);
+  image-rendering: pixelated;
+}
+.mg-screen .pixel-icon, .mg-screen svg { filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, .18)); }
+.mg-cab.open .mg-screen > .pixel-icon, .mg-cab.open .mg-screen > svg { animation: mg-bob 1.4s steps(2) infinite; }
+@keyframes mg-bob { 50% { transform: translateY(calc(-1 * var(--P))); } }
+.mg-tag {
+  position: absolute; top: 10px; left: 10px; padding: 3px 6px;
+  font-family: var(--font-hud); font-size: .55rem; letter-spacing: .14em; color: var(--c-outline);
+  background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 2px var(--c-outline);
+}
+.mg-cab.locked .mg-screen > :not(.mg-lock):not(.mg-tag) { filter: grayscale(1) opacity(.45); }
+.mg-lock {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  background: repeating-linear-gradient(45deg, rgba(27, 16, 34, .12) 0 4px, transparent 4px 8px);
+}
+
+.mg-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
+.mg-body h3 { margin: 0; font-size: .95rem; }
+.mg-body p { margin: 0; flex: 1; }
+.mg-progress { display: flex; flex-direction: column; gap: 4px; }
+.mg-blocks { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 3px; background: var(--c-outline); }
+.mg-blocks span { height: 10px; background: color-mix(in srgb, var(--c-window) 70%, var(--c-outline)); }
+.mg-blocks span.on { background: var(--c-primary); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); }
+.mg-ready { display: flex; align-items: center; gap: 10px; min-height: 31px; }
+.mg-play { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+:root[data-reduced-motion='true'] .mg-cab.open .mg-screen > * { animation: none; }

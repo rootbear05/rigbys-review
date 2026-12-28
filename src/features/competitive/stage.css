@@ -1,0 +1,320 @@
+/* ---------- Quiz Arena: pixel-art game-show stage ----------
+   Everything is built from square 4px "pixels": tiles from stageArt.ts drawn at 4× (or 2×),
+   notched-corner outlines instead of rounded corners, pixel fonts, and stepped animations. */
+.arena-stage {
+  --P: 4px;
+  --ink: #1b1022;
+  --px-outline: 0 calc(-1 * var(--P)) 0 var(--ink), 0 var(--P) 0 var(--ink), calc(-1 * var(--P)) 0 0 var(--ink), var(--P) 0 0 var(--ink);
+  position: relative; overflow: hidden; isolation: isolate; flex-shrink: 0;
+  margin: var(--P);
+  padding: 156px 0 0; min-height: 360px;
+  background: var(--t-dither) 0 0 / 8px 8px, #2b1838;
+  box-shadow: var(--px-outline), 0 calc(3 * var(--P)) 0 rgba(0, 0, 0, .25);
+  image-rendering: pixelated;
+  font-family: var(--font-hud);
+}
+/* a warm glow in the middle of the stage, in hard bands instead of a smooth gradient */
+.arena-stage::before {
+  content: ''; position: absolute; left: 22%; right: 22%; top: 18%; bottom: 0; z-index: -1;
+  background:
+    linear-gradient(transparent 0 30%, rgba(255, 200, 120, .06) 30% 55%, rgba(255, 200, 120, .1) 55%);
+  pointer-events: none;
+}
+.stage-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.stage-curtain {
+  position: absolute; top: 0; bottom: 0; width: 96px;
+  background: var(--t-curtain) 0 0 / 24px 4px repeat;
+  box-shadow: inset calc(-1 * var(--P)) 0 0 #5a1220;
+}
+.stage-curtain.left { left: 0; }
+.stage-curtain.right { right: 0; transform: scaleX(-1); }
+.stage-tie { position: absolute; left: 0; right: 8px; top: 62%; height: 12px; background: var(--t-tie) 0 0 / 24px 12px repeat-x; box-shadow: 0 var(--P) 0 rgba(0, 0, 0, .35); }
+.stage-valance {
+  position: absolute; left: 0; right: 0; top: 0; height: 24px;
+  background: var(--t-valance) 0 0 / 32px 24px repeat-x;
+}
+.stage-beam {
+  position: absolute; top: 20px; width: 88px; height: 224px;
+  background: var(--t-beam) 0 0 / 88px 224px no-repeat;
+  transform-origin: 50% 0; animation: beam-sway 8s steps(8) infinite alternate;
+}
+.stage-beam.b1 { left: calc(18% - 44px); animation-delay: -3s; }
+.stage-beam.b2 { left: calc(50% - 44px); animation-duration: 10s; }
+.stage-beam.b3 { left: calc(82% - 44px); animation-delay: -6s; }
+@keyframes beam-sway { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
+
+/* marquee sign */
+.stage-sign {
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%); z-index: 3;
+  padding: 18px 28px 16px; background: #1b1022;
+  box-shadow: var(--px-outline), 0 0 0 calc(2 * var(--P)) #f2c94c, 0 calc(3 * var(--P)) 0 calc(2 * var(--P)) #8a6a1e;
+}
+.stage-sign-text { display: block; font-family: var(--font-hud); font-size: 1.05rem; letter-spacing: .2em; color: #ffe9a3; text-shadow: 2px 2px 0 #b8892a; white-space: nowrap; }
+.stage-bulbs {
+  position: absolute; left: 6px; right: 6px; height: 12px;
+  background: var(--t-bulbs) 0 0 / 24px 12px repeat-x;
+  animation: bulbs-chase .8s steps(1) infinite;
+}
+.stage-bulbs.top { top: 3px; }
+.stage-bulbs.bottom { bottom: 1px; animation-delay: -.4s; }
+@keyframes bulbs-chase { 50% { background-position: 12px 0; } }
+
+/* podiums */
+.stage-podiums {
+  position: relative; z-index: 4; display: flex; justify-content: center; align-items: flex-end;
+  flex-wrap: nowrap; gap: 12px; padding: 0 116px;
+}
+.stage-floor {
+  height: 32px; position: relative; z-index: 0;
+  background: var(--t-floor) 0 0 / 64px 32px repeat-x;
+  box-shadow: 0 calc(-1 * var(--P)) 0 var(--ink);
+}
+.podium-slot { position: relative; display: flex; flex-direction: column; align-items: center; flex: 1 1 0; min-width: 0; max-width: 136px; }
+.podium-spot {
+  position: absolute; bottom: 40px; left: 50%; width: 88px; height: 256px; transform: translateX(-50%) scale(1.5); transform-origin: 50% 100%;
+  background: var(--t-spot) 0 0 / 88px 256px no-repeat; pointer-events: none; z-index: -1;
+  animation: spot-in .3s steps(3);
+}
+@keyframes spot-in { from { opacity: 0; } }
+.podium-contestant { position: relative; width: 100%; height: 104px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: -4px; z-index: 1; }
+.arena-stage.many .podium-contestant { height: 88px; }
+.podium-contestant .rival { position: static; display: flex; flex-direction: column; align-items: center; min-height: 0; margin: 0; gap: 0; }
+
+.pixel-rigby { display: block; image-rendering: pixelated; height: auto; }
+.pixel-rigby.talking { animation: px-talk .36s steps(1) infinite; }
+@keyframes px-talk { 50% { transform: translateY(calc(-1 * var(--P))); } }
+.pixel-rigby.motion-hop, .pixel-rigby.motion-jump { animation: px-hop .5s steps(2) infinite; }
+@keyframes px-hop { 50% { transform: translateY(calc(-2 * var(--P))); } }
+.pixel-rigby.motion-shake { animation: px-shake .3s steps(2) infinite; }
+@keyframes px-shake { 50% { transform: translateX(var(--P)); } }
+.pixel-rigby.motion-droop { transform: translateY(var(--P)); }
+
+/* speech bubble: notched pixel corners and a stepped tail */
+.podium-contestant .rival-bubble {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(var(--dy, 0px));
+  width: max-content; max-width: 150px; display: grid; margin: 0; padding: 6px 8px;
+  font-family: var(--font-pixel); font-size: .72rem; line-height: 1.2; text-align: center; color: var(--ink);
+  background: #fff8e6; border: 0; border-radius: 0; box-shadow: var(--px-outline);
+  animation: bubble-pop .2s steps(2); z-index: 4;
+}
+.podium-contestant .rival-bubble::before {
+  content: ''; position: absolute; left: calc(50% - 6px); bottom: -12px; width: 12px; height: 4px; transform: none;
+  background: #fff8e6; border: 0;
+  box-shadow: -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 4px 0 0 #fff8e6;
+}
+.podium-contestant .rival-bubble::after {
+  content: ''; position: absolute; left: calc(50% - 2px); bottom: -12px; width: 4px; height: 4px; background: var(--ink);
+}
+@keyframes bubble-pop { from { transform: translateX(-50%) translateY(var(--dy, 0px)) scale(.8); } }
+.rival-bubble .bubble-size, .rival-bubble .bubble-text { grid-area: 1 / 1; }
+.rival-bubble .bubble-size { visibility: hidden; }
+
+.podium-token {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px;
+  background: var(--pc); color: var(--ink); font-family: var(--font-hud); font-size: 1.4rem;
+  box-shadow: var(--px-outline), inset calc(-1 * var(--P)) calc(-1 * var(--P)) 0 rgba(0, 0, 0, .22), inset var(--P) var(--P) 0 rgba(255, 255, 255, .4);
+}
+.podium-wearer { position: relative; display: flex; flex-direction: column; align-items: center; }
+.podium-crown {
+  position: absolute; top: -20px; left: 50%; width: 36px; height: 28px; transform: translateX(-50%); z-index: 5;
+  background: var(--t-crown) 0 0 / 36px 28px no-repeat; animation: crown-bob 1.2s steps(2) infinite;
+}
+@keyframes crown-bob { 50% { transform: translate(-50%, calc(-1 * var(--P))); } }
+
+.podium { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+.podium-top {
+  position: relative; height: 12px; margin: 0 -4px;
+  background: #efe3c4; box-shadow: var(--px-outline), inset 0 calc(-1 * var(--P)) 0 #c9b88f;
+}
+.podium-lamp {
+  position: absolute; right: 8px; top: -12px; width: 20px; height: 20px;
+  display: grid; place-items: center; font-family: var(--font-hud); font-size: .7rem; color: #fff;
+  background: #4d4458; box-shadow: var(--px-outline), inset -4px -4px 0 rgba(0, 0, 0, .25);
+}
+.podium-lamp.ok { background: #3fbf6e; box-shadow: var(--px-outline), inset -4px -4px 0 #2a8a4d, 0 0 0 8px rgba(63, 191, 110, .25); }
+.podium-lamp.bad { background: #e0544f; box-shadow: var(--px-outline), inset -4px -4px 0 #a33531, 0 0 0 8px rgba(224, 84, 79, .25); }
+.podium-face {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 84px; padding: 10px 6px 10px;
+  margin-top: 4px;
+  background: var(--pc);
+  box-shadow: var(--px-outline), inset var(--P) 0 0 rgba(255, 255, 255, .28), inset calc(-1 * var(--P)) 0 0 rgba(0, 0, 0, .2), inset 0 calc(-1 * var(--P)) 0 rgba(0, 0, 0, .25);
+}
+.podium-face::after { /* pixel stripe across the front */
+  content: ''; position: absolute; left: 0; right: 0; bottom: 14px; height: 4px; background: rgba(0, 0, 0, .18);
+}
+.podium-name { font-family: var(--font-pixel); font-weight: 700; font-size: .8rem; color: var(--ink); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.podium-score {
+  min-width: 70%; text-align: center; font-family: var(--font-lcd); font-size: 1.6rem; line-height: 1; padding: 2px 8px;
+  background: #140b19; color: #ffd166; text-shadow: 0 0 4px rgba(255, 209, 102, .6); box-shadow: var(--px-outline);
+}
+.podium-meta { font-family: var(--font-hud); font-size: .5rem; letter-spacing: .08em; color: var(--ink); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.podium-gain {
+  position: absolute; top: -40px; left: 4px; z-index: 6;
+  font-family: var(--font-hud); font-size: .8rem; color: #ffe9a3; text-shadow: 2px 2px 0 var(--ink);
+  animation: gain-up .6s steps(3) both;
+}
+@keyframes gain-up { from { opacity: 0; transform: translateY(8px); } }
+.podium-out {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-hud); font-size: 1rem; letter-spacing: .2em; color: #fff; text-shadow: 2px 2px 0 var(--ink);
+  background: repeating-linear-gradient(45deg, rgba(20, 10, 25, .55) 0 4px, rgba(20, 10, 25, .35) 4px 8px);
+}
+.podium-base { height: 8px; margin: 4px 4px 0; background: var(--ink); }
+.podium-slot.active .podium-face { animation: podium-blink .9s steps(1) infinite; }
+@keyframes podium-blink { 50% { filter: brightness(1.2); } }
+.podium-slot.active .podium-top { background: #fff6c8; }
+.podium-slot.out { filter: grayscale(.9) brightness(.7); }
+.podium-slot.winner .podium-face { filter: brightness(1.12); }
+
+:root[data-reduced-motion='true'] .stage-beam,
+:root[data-reduced-motion='true'] .stage-bulbs,
+:root[data-reduced-motion='true'] .podium-crown,
+:root[data-reduced-motion='true'] .pixel-rigby,
+:root[data-reduced-motion='true'] .podium-slot.active .podium-face { animation: none; }
+
+@media (max-width: 900px) {
+  .stage-curtain { width: 48px; }
+  .stage-podiums { padding: 0 56px; gap: 6px; }
+  .podium-score { font-size: 1.3rem; }
+}
+
+/* ---------- play view: the stage stays in sight, only the question area below it scrolls ---------- */
+.arena-play { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.arena-desk { padding: 12px 14px 14px; gap: 12px; align-items: center; }
+.arena-desk > * { width: 100%; max-width: 880px; }
+/* the topic list folds away once a game starts (it comes back on the setup screen) */
+.study-layout.arena-layout.playing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.study-layout.arena-layout.playing > .side { display: none; }
+@media (min-width: 561px) {
+  .arena-play { overflow: hidden; }
+  .arena-desk { flex: 1; min-height: 0; overflow: auto; }
+}
+/* laptop-height windows: a shorter stage so the question and its answers fit underneath */
+@media (min-width: 561px) and (max-height: 920px) {
+  .arena-stage { padding-top: 104px; min-height: 0; }
+  .stage-sign { top: 28px; padding: 9px 18px 8px; }
+  .stage-sign-text { font-size: .8rem; }
+  .stage-bulbs.top { top: -2px; } .stage-bulbs.bottom { bottom: -4px; }
+  .stage-beam { height: 168px; background-size: 88px 168px; }
+  .podium-contestant, .arena-stage.many .podium-contestant { height: 84px; }
+  .podium-face { min-height: 64px; padding: 6px 6px 9px; gap: 3px; }
+  .podium-score { font-size: 1.3rem; }
+  .stage-floor { height: 20px; background-size: 40px 20px; }
+}
+/* answer choices side by side when there's room, so all four show without scrolling */
+@media (min-width: 761px) {
+  .arena-desk .qview [role='radiogroup'] { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+@media (min-width: 561px) and (max-height: 920px) {
+  .arena-desk { gap: 8px; padding-top: 8px; }
+  .arena-desk > .card { padding: 10px 14px; gap: 8px; }
+  .arena-desk .qview { gap: 8px; }
+}
+/* the shortest laptop windows (about 768px screens): tighter still */
+@media (min-width: 561px) and (max-height: 780px) {
+  .arena-stage { padding-top: 98px; }
+  .podium-contestant, .arena-stage.many .podium-contestant { height: 76px; }
+  .podium-face { min-height: 54px; padding: 4px 6px 8px; }
+  .stage-floor { height: 14px; background-size: 28px 14px; }
+  .arena-desk { padding-top: 4px; gap: 6px; }
+  .arena-desk .q-prompt { padding-top: 6px; padding-bottom: 6px; line-height: 1.4; }
+  .arena-desk .choice { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* phones: a short stage too, so the question and its answers fit underneath */
+@media (max-width: 560px) {
+  .arena-stage { padding-top: 104px; min-height: 0; }
+  .podium-contestant .pixel-rigby { width: 84px !important; }
+  .stage-sign { top: 24px; padding: 11px 16px 10px; }
+  .stage-sign-text { font-size: .72rem; }
+  .stage-bulbs.top { top: -2px; } .stage-bulbs.bottom { bottom: -4px; }
+  .stage-beam { height: 140px; background-size: 88px 140px; }
+  .podium-contestant, .arena-stage.many .podium-contestant { height: 76px; }
+  .podium-face { min-height: 54px; padding: 4px 6px 8px; gap: 3px; }
+  .podium-score { font-size: 1.2rem; }
+  .stage-floor { height: 14px; background-size: 28px 14px; }
+  .arena-desk { padding: 8px 10px 12px; gap: 8px; }
+}
+
+/* ---------- the host: Rigby in a tie with a mic, standing on the stage left of the podiums ---------- */
+.host-slot { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; margin-right: 14px; z-index: 2; }
+.host-contestant { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.host-bubble {
+  position: absolute; bottom: calc(100% + 10px); right: 26%; z-index: 6; /* opens toward the curtain, clear of the podiums */
+  width: max-content; max-width: 170px; padding: 6px 9px;
+  font-family: var(--font-pixel); font-size: .74rem; line-height: 1.25; color: var(--ink);
+  background: #fff8e6; box-shadow: var(--px-outline), 0 0 0 calc(2 * var(--P)) #f2c94c;
+  animation: host-bubble-pop .2s steps(2);
+}
+.host-bubble::after { /* stepped tail pointing down at the host */
+  content: ''; position: absolute; right: 16px; bottom: -12px; width: 8px; height: 8px; background: #fff8e6;
+  box-shadow: -4px 0 0 var(--ink), 4px 0 0 var(--ink), 0 4px 0 var(--ink);
+}
+@keyframes host-bubble-pop { from { transform: scale(.85); transform-origin: 90% 100%; } }
+.host-plate {
+  margin: 6px 0 calc(2 * var(--P)); padding: 4px 10px 3px;
+  font-family: var(--font-hud); font-size: .6rem; letter-spacing: .25em; color: #ffe9a3;
+  background: #1b1022; box-shadow: 0 0 0 var(--P) #f2c94c, 0 var(--P) 0 var(--P) #8a6a1e;
+}
+
+/* the host's portrait beside the question card: he's the one asking, and he never covers it */
+.host-ask { display: flex; gap: 14px; align-items: flex-start; }
+.host-ask > .card { flex: 1; min-width: 0; }
+.host-portrait {
+  position: relative; flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 6px 4px 5px; background: var(--t-dither, none) 0 0 / 8px 8px, #2b1838; image-rendering: pixelated;
+  box-shadow: 0 -3px 0 #1b1022, 0 3px 0 #1b1022, -3px 0 0 #1b1022, 3px 0 0 #1b1022, 0 7px 0 rgba(0, 0, 0, .18);
+}
+.host-portrait::after { /* speech tail toward the question */
+  content: ''; position: absolute; right: -12px; top: 26px; border: 6px solid transparent; border-left-color: #1b1022;
+}
+.host-portrait-tag { font-family: var(--font-hud); font-size: .55rem; letter-spacing: .2em; color: #ffe9a3; }
+
+@media (min-width: 561px) and (max-height: 920px) {
+  .host-slot .host-rigby { width: 80px !important; }
+  .host-bubble { font-size: .68rem; max-width: 150px; }
+}
+@media (max-width: 900px) { .host-slot { margin-right: 4px; } .host-slot .host-rigby { width: 64px !important; } }
+@media (max-width: 560px) {
+  .host-slot { display: none; } /* the phone stage is narrow: the host shows beside the question instead */
+  .host-ask { gap: 10px; }
+  .host-portrait { width: 52px; padding: 4px 2px 3px; }
+  .host-portrait canvas { width: 40px !important; }
+  .host-portrait::after { top: 16px; }
+}
+:root[data-reduced-motion='true'] .host-bubble { animation: none; }
+/* the winner's speech floats above the crown, not over it */
+.podium-slot.winner .podium-contestant .rival-bubble { bottom: calc(100% + 24px); }
+/* at the end nothing below needs the room, so the stage gets taller for the crown and the last words */
+.arena-stage:has(.podium-slot.winner) { padding-top: 164px; }
+
+/* ---------- calculator beside the game ----------
+   A small button by the mode tabs opens the calculator as its own column on the left (Rigby keeps the
+   bottom-right corner), so the game shifts over instead of being covered. On phones it sits above the game. */
+.arena-top { display: flex; align-items: stretch; min-width: 0; }
+.arena-top > :first-child { flex: 1; min-width: 0; }
+.arena-calc-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; margin: 4px 8px; padding: 2px 10px;
+  border: 0; border-radius: 0; cursor: pointer; font: inherit; font-size: .8rem; background: #fff;
+  box-shadow: 0 0 0 2px var(--c-outline), 2px 2px 0 2px rgba(27, 16, 34, .18);
+}
+.arena-calc-btn:hover { background: #fbefd8; }
+.arena-calc-btn.on { background: #e9cf73; }
+.arena-layout > .side { grid-area: side; }
+.arena-layout > .main { grid-area: main; }
+.arena-calc { grid-area: calc; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--c-panel); border-right: var(--px) solid var(--c-border); }
+.arena-calc-head { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: var(--px) solid var(--c-border); }
+.arena-calc-body { flex: 1; min-height: 0; overflow: auto; }
+.study-layout.arena-layout { grid-template-areas: 'side main'; }
+.study-layout.arena-layout.calc-open { grid-template-columns: 320px 220px minmax(0, 1fr); grid-template-areas: 'calc side main'; }
+.study-layout.arena-layout.playing { grid-template-areas: 'main'; }
+.study-layout.arena-layout.playing.calc-open { grid-template-columns: 320px minmax(0, 1fr); grid-template-areas: 'calc main'; }
+@media (max-width: 560px) {
+  .study-layout.arena-layout { grid-template-areas: 'side' 'main'; }
+  .study-layout.arena-layout.calc-open { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; grid-template-areas: 'calc' 'side' 'main'; }
+  .study-layout.arena-layout.playing { grid-template-areas: 'main'; }
+  .study-layout.arena-layout.playing.calc-open { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'calc' 'main'; }
+  .arena-calc { max-height: 48vh; border-right: 0; border-bottom: var(--px) solid var(--c-border); }
+  .arena-calc-btn span { display: none; }
+}

@@ -1,0 +1,84 @@
+/* Rigby’s Review design tokens. Colors are overwritten at runtime by the theme manager (src/config/themes.ts). */
+:root {
+  /* Matcha Y2K (default) */
+  --c-primary: #A8B89A;
+  --c-primary-dark: #657A59;
+  --c-secondary: #C2CEB5;
+  --c-highlight: #DCE5CF;
+  --c-bg: #F5F1E6;
+  --c-window: #EAE4D5;
+  --c-border: #78896C;
+  --c-text: #354936;
+  --c-accent: #A9957D;
+  --c-card: #EDF1E5;
+  --c-desktop: #B9C6AC;
+  --c-success: #5E8C4F;
+  --c-danger: #B05A4A;
+  --c-warning: #C08B3E;
+  --c-info: #5B7F8C;
+  --c-text-on-primary: #FFFFFF;
+  /* text on something painted in a theme colour; themes.ts picks one that can be read there */
+  --c-on-primary: #354936;
+  --c-on-dark: #FFFFFF;
+  --c-on-danger: #FFFFFF;
+  --c-on-success: #FFFFFF;
+  /* single-series chart mark (validated: lightness band, chroma ≥ 0.1, ≥ 3:1 vs card surface) */
+  --c-chart: #4F8A3C;
+
+  /* derived */
+  --c-outline: color-mix(in srgb, var(--c-text) 78%, var(--c-accent));
+  --c-bevel-light: color-mix(in srgb, white 70%, var(--c-window));
+  --c-bevel-dark: color-mix(in srgb, var(--c-accent) 70%, var(--c-text));
+  --c-muted: color-mix(in srgb, var(--c-text) 62%, var(--c-window));
+  --c-panel: color-mix(in srgb, var(--c-bg) 60%, var(--c-window));
+  --c-shadow: color-mix(in srgb, var(--c-text) 22%, transparent);
+  --c-selection: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight));
+
+  /* the warm paper of the board, page heads, side rails and games; a dark theme brings its own (dark.css) */
+  --paper: #FBF7EC;
+  --paper-2: #EFE6CF;
+  --paper-3: #F3ECD9;
+  --paper-edge: #CDBF9E;
+  --paper-edge-2: #D9CDB0;
+  --paper-lit: #F8F1DE;
+  --paper-note: #FFF6D6;
+  --game-head: #F6E1E4;
+  --game-edge: #D9AEB5;
+  --game-lit: #FBEFF1;
+  --game-tab: #FFF7F8;
+  --game-bg: #FBF6F0;
+  --paper-mix: #fff;
+  --paper-shelf: linear-gradient(180deg, #F3EAD3, #EADFC3);
+  --ink: var(--c-text);  /* text on things that stay light in every theme */
+  --hud-bg: color-mix(in srgb, var(--c-text) 88%, #2a2230);
+  --hud-ink: var(--c-bg);
+
+  /* type */
+  --font-pixel: 'Pixelify Sans', 'Trebuchet MS', system-ui, sans-serif;
+  --font-hud: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-lcd: 'VT323', 'Consolas', monospace;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', Verdana, system-ui, sans-serif;
+  --font-mono: 'Consolas', 'Cascadia Mono', ui-monospace, monospace;
+  --fs: 14px;            /* base font size, set from Settings */
+  --ui-scale: 1;
+
+  /* shape */
+  --px: 2px;             /* one "pixel" of the pixel-art border language */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow-hard: 4px 4px 0 var(--c-shadow);
+  --shadow-soft: 0 10px 30px -12px color-mix(in srgb, var(--c-text) 45%, transparent);
+  --taskbar-h: 46px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: 120ms;
+  --t-med: 260ms;
+}
+
+:root[data-reduced-motion='true'] {
+  --t-fast: 0ms;
+  --t-med: 0ms;
+}
+
+

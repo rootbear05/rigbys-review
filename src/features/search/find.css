@@ -1,0 +1,16 @@
+.find-veil { align-items: flex-start; padding-top: min(12vh, 110px); }
+.find { width: min(640px, calc(100vw - 24px)); max-height: min(70vh, 640px); display: flex; flex-direction: column; background: var(--c-card); color: var(--c-text); border: var(--px) solid var(--c-border); border-radius: var(--radius); box-shadow: 0 10px 0 rgb(0 0 0 / .18); overflow: hidden; }
+.find:focus { outline: none; }
+.find-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: var(--px) solid var(--c-border); }
+.find-top input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: 1.1rem; }
+.find-list { overflow: auto; padding: 6px 8px 10px; }
+.find-group { padding: 8px 8px 2px; font-family: var(--font-hud); font-size: .68rem; color: var(--c-muted); }
+.find-hit { display: flex; align-items: center; gap: 12px; width: 100%; padding: 7px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.find-hit > svg, .find-hit > .picker-dot { flex: none; }
+.find-hit > .picker-dot { margin: 0 3px; width: 14px; height: 14px; }
+.find-hit[aria-selected='true'] { background: var(--c-selection); }
+.find-what { display: flex; flex-direction: column; min-width: 0; }
+.find-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.find-what .tiny { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.find-none { padding: 14px 8px; margin: 0; }
+@media (max-width: 560px) { .find-veil { padding-top: 10px; } .find { max-height: 80vh; } }

@@ -1,0 +1,16 @@
+FINANCIAL STATEMENT ANALYSIS
+
+Liquidity Ratios
+Current ratio = Current assets / Current liabilities
+Quick ratio = (Cash + Marketable securities + Receivables) / Current liabilities
+Working capital = Current assets - Current liabilities
+
+Profitability Ratios
+Gross profit = Net sales - Cost of goods sold
+Gross profit margin = Gross profit / Net sales x 100%
+Return on assets = Net income / Average total assets
+Earnings per share = (Net income - Preferred dividends) / Outstanding common shares
+
+The accounting equation is Assets = Liabilities + Equity.
+
+Liquidity is the ability of a company to pay its short-term obligations. Solvency is the ability of a company to pay its long-term obligations.

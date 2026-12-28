@@ -1,0 +1,8 @@
+{
+  "appId": "com.studyverse.app",
+  "appName": "Rigby's Review",
+  "webDir": "dist",
+  "backgroundColor": "#F5F1E6",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

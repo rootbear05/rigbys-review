@@ -1,0 +1,121 @@
+/* ---------- full study pages (Study, Practice, Solvers, Progress Board...) ---------- */
+.study-page {
+  position: fixed; z-index: 8; left: 12px; right: 12px;
+  top: calc(var(--hud-h) + 14px); bottom: calc(var(--taskbar-h) + 10px);
+  display: grid; grid-template-rows: 46px minmax(0, 1fr); outline: none;
+  background: var(--c-bg); color: var(--c-text);
+  box-shadow: 0 -4px 0 var(--c-outline), 0 4px 0 var(--c-outline), -4px 0 0 var(--c-outline), 4px 0 0 var(--c-outline), 0 10px 0 rgba(0,0,0,.22);
+  animation: page-in 200ms var(--ease);
+}
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.sp-head {
+  display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 8px;
+  background: var(--paper-2); box-shadow: inset 0 -3px 0 var(--paper-edge);
+}
+.sp-tabs { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+.sp-tab {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; height: 32px; padding: 0 10px;
+  border: 0; cursor: pointer; font: inherit; font-size: .85rem; color: var(--c-text);
+  background: transparent; box-shadow: none;
+}
+.sp-tab:hover { background: var(--paper-lit); }
+.sp-tab.on { background: var(--paper); font-weight: 700; box-shadow: inset 0 -3px 0 var(--c-primary-dark, #6FA05A), 0 0 0 2px var(--c-outline); }
+.focus-recent.on { background: #F2E3A8; }
+.sp-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 340px); min-height: 0; }
+.study-page.no-rail .sp-body { grid-template-columns: minmax(0, 1fr); }
+.sp-main { position: relative; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.sp-main > * { flex: 1; min-height: 0; }
+
+.sp-rail {
+  display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  padding: 12px; background: color-mix(in srgb, var(--c-primary) 10%, var(--paper-3));
+  box-shadow: inset 4px 0 0 var(--c-outline);
+}
+.sp-stage-wrap { display: flex; flex-direction: column; gap: 10px; flex: none; }
+.sp-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: clamp(220px, 42vh, 380px);
+  box-shadow: 0 0 0 3px var(--c-outline), 0 5px 0 var(--c-shadow);
+}
+.sp-sprite {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.sp-sprite:focus-visible { outline: 3px dashed var(--c-outline); outline-offset: -6px; }
+.sp-dialogue { position: relative; }
+.sp-dialogue .vn-box { margin: 0; padding: 22px 12px 8px; box-shadow: 0 4px 0 var(--c-shadow); }
+.sp-idle {
+  position: relative; display: block; padding: 22px 12px 10px;
+  background: var(--c-bg); border: var(--px) solid var(--c-outline); border-radius: var(--radius);
+}
+.sp-idle-name { position: absolute; top: -14px; left: 12px; }
+.sp-ask { display: flex; margin-top: 8px; }
+
+.sp-widgets { display: flex; flex-direction: column; gap: 8px; }
+.sp-widgets-head { display: flex; align-items: center; gap: 6px; }
+.sp-empty { margin: 0; }
+.sp-widget-list {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+  grid-auto-rows: 150px; --pad: 10px; --cell-h: 150px;
+}
+.sp-widget-list .widget-card { grid-column: auto !important; }
+.sp-widget-list .widget-card.size-t, .sp-widget-list .widget-card.size-l { grid-row: span 2; }
+.sp-widgets.editing .widget-card { outline: 2px dashed var(--tone-edge, var(--c-outline)); outline-offset: 4px; }
+.sp-widget-list .widget-card { --tone: #DCD3BC; --tone-edge: #8B7B5A; }
+
+/* while a study page is open, the board behind it rests */
+.board-root.page-open .board { visibility: hidden; }
+
+@media (max-width: 560px) {
+  .study-page { left: 0; right: 0; top: var(--sai-top); bottom: calc(var(--taskbar-h) + 10px + var(--sai-bottom)); z-index: 20; grid-template-rows: 46px minmax(0, 1fr); box-shadow: 0 4px 0 var(--c-outline); }
+  .sp-tab-label { display: none; }
+  .sp-tab.on .sp-tab-label { display: inline; }
+  .sp-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .sp-rail { order: -1; padding: 8px 10px; box-shadow: inset 0 -3px 0 var(--c-outline); overflow: visible; }
+  .sp-stage-wrap { flex-direction: row; align-items: stretch; gap: 10px; }
+  .sp-stage { flex: none; width: 70px; height: 76px; }
+  /* always the same height, so the page below does not jump while he talks; long lines scroll */
+  .sp-dialogue { --talk: calc(.92rem * 1.4 * 4); flex: 1; min-width: 0; padding-top: 14px; display: flex; }
+  .sp-dialogue > * { flex: 1; min-width: 0; }
+  .sp-dialogue .vn-box { display: flex; flex-direction: column; padding: 14px 10px 4px; }
+  .sp-dialogue .vn-text { flex: none; height: var(--talk); min-height: 0; overflow-y: auto; font-size: .92rem; line-height: 1.4; }
+  .sp-dialogue .sp-idle { min-height: calc(var(--talk) + 52px); padding: 16px 10px 6px; }
+  .sp-dialogue .vn-log { top: 100%; bottom: auto; margin: 6px 0 0; max-height: 46vh; z-index: 6; }
+  .sp-head .focus-back-label { display: none; }
+  .sp-head > .grow { display: none; }
+  .sp-tabs { overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+  .sp-tabs::-webkit-scrollbar { display: none; }
+  .sp-tab { flex: none; }
+  .sp-dialogue .vn-actions { flex: none; margin-top: 2px; }
+}
+[data-reduced-motion='true'] .study-page { animation: none; }
+
+/* ---------- game pages (Quiz Arena and the minigames) ---------- */
+.game-page .sp-head { background: var(--game-head); box-shadow: inset 0 -3px 0 var(--game-edge); }
+.game-page .sp-tab:hover { background: var(--game-lit); }
+.game-page .sp-tab.on { background: var(--game-tab); box-shadow: inset 0 -3px 0 #C9645A, 0 0 0 2px var(--c-outline); }
+.game-page .sp-tab.locked { opacity: .65; }
+.sp-lock { font-size: .7rem; padding: 1px 5px; background: var(--paper-mix); box-shadow: 0 0 0 2px var(--c-outline); margin-left: 2px; }
+.game-main { background: var(--game-bg); }
+.game-main > * { width: 100%; }
+
+/* games scale up to use the full game page */
+
+/* ---------- Windows / desktop: games get the whole window ----------
+   The board's top bar, the section dock, the floor strip and the cat step aside while a game is open, so
+   nothing covers the game and no scrolling is needed to reach its buttons. Rigby stays in the corner,
+   smaller, with his speech stacked above him. */
+@media (min-width: 561px) {
+  .board-root.game-open .hud-bar, .board-root.game-open .section-dock { visibility: hidden; }
+  body:has(.board-root.game-open) .floor-layer, body:has(.board-root.game-open) .pet-layer { display: none; }
+  .study-page.game-page { left: 0; right: 0; top: var(--sai-top); bottom: 0; box-shadow: none; grid-template-rows: 50px minmax(0, 1fr); }
+  .game-page .sp-head { padding-right: 10px; }
+  body:has(.board-root.game-open) .companion-dock { right: 10px; bottom: 6px; flex-direction: column; align-items: flex-end; gap: 12px; }
+  body:has(.board-root.game-open) .companion-dock .companion-sprite { width: 100px !important; height: 111px !important; }
+  body:has(.board-root.game-open) .dock-bubble { width: 250px; margin-bottom: 0; }
+  body:has(.board-root.game-open) .dock-bubble::after { display: none; }
+}
+/* wide windows: keep the question column clear of Rigby's corner */
+@media (min-width: 1100px) {
+  body:has(.companion-dock) .game-page .arena-desk { padding-right: 270px; }
+}

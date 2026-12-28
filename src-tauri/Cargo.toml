@@ -1,0 +1,26 @@
+[package]
+name = "studyverse"
+version = "0.1.0"
+description = "Rigby's Review - a cozy study app"
+edition = "2021"
+
+[lib]
+name = "studyverse_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+# Secrets (Spotify tokens, API keys) go to the OS credential store, never into the database or backups.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,60 @@
+.pet-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7900;
+  overflow: hidden;
+}
+.pet {
+  position: absolute;
+  left: 0; top: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  will-change: transform;
+  overflow: visible;
+}
+/* a soft shadow on the ground under her paws (instead of tracing the whole outline) */
+.pet-sprite {
+  position: absolute; inset: 0; display: block;
+  background-image: url('/assets/pet/cat-pixel.png'); background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pet-shadow {
+  position: absolute; display: block; left: 22%; right: 22%; bottom: 3%; height: 9%;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 52, 38, .32), rgba(40, 52, 38, 0));
+  pointer-events: none; transition: transform .2s ease, opacity .2s ease;
+}
+.pet[data-mode='lying'] .pet-shadow, .pet[data-mode='sleeping'] .pet-shadow { left: 10%; right: 10%; }
+.pet[data-mode='climb'] .pet-shadow { opacity: 0; }
+.pet:hover .pet-sprite { filter: brightness(1.06); transform: translateY(-1px); }
+.pet:hover .pet-shadow { transform: scaleX(1.1); }
+.pet:focus-visible { outline: 2px dashed var(--c-primary-dark); }
+
+/* little Zs drifting up while she naps */
+.pet[data-mode='sleeping']::after {
+  content: 'z'; position: absolute; right: 12%; top: 18%;
+  font-family: var(--font-hud, monospace); font-size: 13px; font-weight: 700; line-height: 1;
+  color: var(--c-outline); text-shadow: 1px 1px 0 var(--c-bg);
+  animation: pet-z 2.4s steps(6) infinite;
+}
+@keyframes pet-z {
+  0% { opacity: 0; transform: translate(0, 0) scale(.8); content: 'z'; }
+  20% { opacity: 1; }
+  50% { content: 'z z'; }
+  80% { opacity: 1; content: 'z z z'; }
+  100% { opacity: 0; transform: translate(6px, -16px) scale(1.1); content: 'z z z'; }
+}
+:root[data-reduced-motion='true'] .pet[data-mode='sleeping']::after { animation: none; content: 'z z'; opacity: .8; }
+
+.pet-heart {
+  position: absolute; left: 0; top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pet-heart.pop { animation: heart-pop 1.1s var(--ease) forwards; }
+@keyframes heart-pop {
+  0% { opacity: 0; margin-top: 0; transform-origin: center; }
+  15% { opacity: 1; }
+  100% { opacity: 0; margin-top: -40px; }
+}

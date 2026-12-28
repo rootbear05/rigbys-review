@@ -1,0 +1,21 @@
+QUIZ NO. 4 - COMPUTER BASICS
+
+Multiple Choice: Choose the best answer.
+1. What does CPU stand for?
+A. Central Processing Unit
+B. Computer Power Unit
+C. Central Program Utility
+2. Which of these is an input device?
+A. Monitor
+B. Printer
+C. Keyboard
+3. Which storage is the fastest?
+A. Hard disk
+B. RAM
+C. DVD
+
+True or False:
+4. ROM keeps its contents when the power is off.
+5. A byte has four bits.
+
+Answers: 1. A 2. C 3. B 4. True 5. False

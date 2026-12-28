@@ -1,0 +1,74 @@
+/* ---------- Progress Board (corkboard) ---------- */
+.pinboard-app { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.pin-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; background: var(--paper-2); box-shadow: inset 0 -3px 0 var(--paper-edge); }
+@media (max-width: 560px) {
+  .pin-toolbar { flex-wrap: nowrap; overflow-x: auto; padding: 8px 10px; }
+  .pin-toolbar > * { flex: none; }
+  .pin-toolbar > .grow { display: none; }
+  .pin-toolbar > .row { order: -1; }
+}
+.pin-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 6px 14px; }
+.pin-swatch { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; box-shadow: 0 0 0 2px var(--c-outline); margin-right: 4px; }
+.pin-swatch.new { background: #FBF7EC; } .pin-swatch.learning { background: #F6E3A6; } .pin-swatch.mastered { background: #BFD9A8; }
+.pin-body { position: relative; flex: 1; min-height: 0; display: flex; }
+.pin-scroll { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 18px; }
+.cork {
+  position: relative; min-width: 100%;
+  background:
+    radial-gradient(rgba(120, 78, 40, .22) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    radial-gradient(rgba(255, 240, 210, .25) 1px, transparent 1.6px) 3px 4px / 9px 9px,
+    #C99A68;
+  box-shadow: inset 0 0 0 6px #8C6A4A, inset 0 0 0 9px #B48C64, 0 6px 0 rgba(0,0,0,.15);
+}
+.cork-inner { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.pin-strings { position: absolute; inset: 0; pointer-events: none; }
+
+.pin-label, .pin-card {
+  position: absolute; display: flex; flex-direction: column; gap: 4px; padding: 16px 10px 8px; text-align: left;
+  color: var(--c-text); border: 0; font: inherit;
+  box-shadow: 0 0 0 2px var(--c-outline), 3px 5px 0 rgba(60, 40, 20, .28);
+}
+.pin-label { background: color-mix(in srgb, var(--subj) 55%, #FFF8E8); padding-bottom: 10px; }
+.pin-card { cursor: pointer; background: #FBF7EC; transition: transform 140ms var(--ease), box-shadow 140ms var(--ease); }
+.pin-card.learning { background: #F8EBC0; }
+.pin-card.mastered { background: #D7E8C5; }
+.pin-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--c-outline), 4px 9px 0 rgba(60, 40, 20, .25); }
+.pin-card.sel { box-shadow: 0 0 0 3px var(--c-primary-dark), 0 0 0 6px #fff, 4px 9px 0 rgba(60, 40, 20, .25); z-index: 2; }
+.pin-head {
+  position: absolute; left: 50%; top: -6px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8 0 2px, transparent 3px), var(--subj, #C4675A);
+  box-shadow: 0 0 0 2px var(--c-outline), 1px 3px 0 rgba(0,0,0,.3);
+}
+.pin-title { font-family: var(--font-pixel); font-size: 1rem; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.pin-foot { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.pin-foot .tiny { display: inline-flex; align-items: center; gap: 2px; }
+.pin-mini-bar { display: block; flex: 1; height: 6px; background: rgba(53, 73, 54, .15); }
+.pin-mini-bar > span { display: block; height: 100%; background: var(--c-chart); }
+
+.pin-detail {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 100%); overflow: auto; z-index: 3;
+  padding: 16px; background: var(--c-bg);
+  box-shadow: -4px 0 0 var(--c-outline), -10px 0 0 rgba(0,0,0,.12);
+  animation: pin-in 200ms var(--ease);
+}
+@keyframes pin-in { from { transform: translateX(24px); opacity: 0; } }
+.pin-chip { display: inline-block; padding: 2px 8px; font-family: var(--font-hud); font-size: .65rem; box-shadow: 0 0 0 2px var(--c-outline); }
+.pin-status { display: inline-flex; align-items: center; gap: 4px; margin: 10px 0 6px; padding: 3px 8px; font-weight: 700; font-size: .85rem; box-shadow: 0 0 0 2px var(--c-outline); }
+.pin-status.new { background: #FBF7EC; } .pin-status.learning { background: #F6E3A6; } .pin-status.mastered { background: #BFD9A8; }
+.pin-meter { height: 12px; background: rgba(53, 73, 54, .15); box-shadow: inset 0 0 0 2px var(--c-outline); }
+.pin-meter > span { display: block; height: 100%; background: var(--c-chart); }
+.pin-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 0; }
+.pin-facts > div { padding: 8px; background: color-mix(in srgb, var(--c-primary) 14%, var(--c-bg)); }
+.pin-facts dt { font-family: var(--font-hud); font-size: .6rem; opacity: .75; }
+.pin-facts dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; }
+.pin-subs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pin-subs button { display: flex; width: 100%; gap: 6px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.pin-subs button:hover .grow { text-decoration: underline; }
+.pin-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+/* widget */
+.pin-mini { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; font: inherit; }
+.pin-mini svg { flex: 1; min-height: 0; width: 100%; background: #C99A68; box-shadow: inset 0 0 0 3px #8C6A4A; }
+.pin-mini:hover svg { filter: brightness(1.05); }
+.pin-mini-cap { text-align: left; }
+[data-reduced-motion='true'] .pin-detail { animation: none; }

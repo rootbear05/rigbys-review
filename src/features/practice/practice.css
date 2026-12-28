@@ -1,0 +1,80 @@
+/* Practice: the quiz, flashcards and the question bank. */
+.study-layout.playing { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.study-layout.playing > .side { display: none; }
+
+/* ---------- choosing a quiz ---------- */
+.quiz-setup { max-width: 820px; }
+.quiz-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.quiz-quick-card { align-items: center; gap: 10px; line-height: 1.35; }
+.quiz-quick-n { font-family: var(--font-lcd); font-size: 1.9rem; line-height: 1; }
+.quiz-keys { margin: 4px 0 0; }
+@media (pointer: coarse) { .quiz-keys { display: none; } }
+
+/* ---------- a question ---------- */
+.quiz-card { padding: 14px; }
+.quiz-tools { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--c-secondary); }
+.quiz-score { white-space: nowrap; }
+.star-btn { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; opacity: .35; filter: grayscale(1); transition: transform var(--t-fast) var(--ease), opacity var(--t-fast); }
+.star-btn:hover { opacity: .8; transform: scale(1.12); }
+.star-btn.on { opacity: 1; filter: none; }
+.choice-text { overflow-wrap: anywhere; min-width: 0; }
+.choice.picked .choice-key { background: var(--c-primary); color: var(--c-on-primary); }
+.q-prompt { overflow-wrap: anywhere; }
+.q-underlined { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.q-any { margin-bottom: 6px; }
+.q-match { display: flex; flex-direction: column; gap: 8px; }
+.q-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 10px; align-items: center; padding-bottom: 8px; border-bottom: 1px dashed var(--c-secondary); }
+.q-pair:last-child { border-bottom: 0; padding-bottom: 0; }
+.q-left { overflow-wrap: anywhere; line-height: 1.4; }
+.q-why, .q-answer, .quiz-review-body .q-why { white-space: pre-line; line-height: 1.55; overflow-wrap: anywhere; }
+.q-details { margin: 4px 0; padding-left: 18px; }
+.feedback .formula { overflow-wrap: anywhere; }
+
+/* ---------- results ---------- */
+.quiz-review { list-style: none; margin: 0; padding: 0; }
+.quiz-review > li { border-top: 1px dashed var(--c-secondary); }
+.quiz-review summary { display: flex; align-items: flex-start; gap: 10px; padding: 8px 4px; cursor: pointer; list-style: none; line-height: 1.45; }
+.quiz-review summary::-webkit-details-marker { display: none; }
+.quiz-review summary > .grow { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.quiz-review details[open] summary > .grow { display: block; }
+.quiz-review summary:hover { background: color-mix(in srgb, var(--c-highlight) 60%, transparent); }
+.quiz-review-body { display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 14px 28px; overflow-wrap: anywhere; }
+
+/* ---------- flashcards ---------- */
+.card-side { width: auto; min-height: 44px; }
+.card-round { align-items: stretch; max-width: 760px; width: 100%; margin: 0 auto; }
+.flash {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; min-height: clamp(220px, 40vh, 380px); padding: 26px 22px; text-align: center; cursor: pointer; color: inherit;
+  background: var(--c-card); border: var(--px) solid var(--c-outline); border-radius: 12px; box-shadow: var(--shadow-hard);
+}
+.flash:hover { background: color-mix(in srgb, var(--c-highlight) 45%, var(--c-card)); }
+.flash.flipped { background: color-mix(in srgb, var(--c-success) 9%, var(--c-card)); }
+.flash-side { font-family: var(--font-hud); text-transform: uppercase; color: var(--c-muted); }
+.flash-asked { color: var(--c-muted); max-width: 60ch; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.flash-text { font-size: 1.25rem; line-height: 1.5; max-width: 56ch; white-space: pre-line; overflow-wrap: anywhere; animation: flash-in .16s var(--ease); }
+.flash-text.short { font-family: var(--font-pixel); font-size: 1.7rem; line-height: 1.25; }
+.flash-text.long { font-size: 1.02rem; text-align: left; }
+.flash-text.mono { font-family: var(--font-mono); }
+@keyframes flash-in { from { opacity: 0; transform: translateY(6px); } }
+.flash-acts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+
+/* ---------- lists of questions and cards ---------- */
+.bank-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.bank-bar > .input { flex: 1 1 220px; width: auto; }
+.bank-bar > .bank-type { flex: 0 1 210px; }
+.bank-list { list-style: none; margin: 0; padding: 0; }
+.bank-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 2px; border-top: 1px dashed var(--c-secondary); }
+.bank-row:hover { background: color-mix(in srgb, var(--c-highlight) 45%, transparent); }
+.bank-prompt { line-height: 1.45; overflow-wrap: anywhere; white-space: pre-line; }
+.bank-answer { color: var(--c-muted); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.bank-acts { display: flex; gap: 6px; flex: none; }
+
+@media (max-width: 560px) {
+  .quiz-tools { gap: 10px; flex-wrap: wrap; }
+  .q-pair { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .quiz-card { padding: 10px; }
+  .flash { min-height: 34vh; padding: 18px 14px; }
+  .flash-text.short { font-size: 1.4rem; }
+  .bank-acts { flex-direction: column; }
+}

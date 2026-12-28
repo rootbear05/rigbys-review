@@ -1,0 +1,39 @@
+.boot {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 50% 40%, var(--c-highlight), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--c-primary) 18%, transparent) 3px 4px),
+    var(--c-desktop);
+  cursor: pointer;
+}
+.boot-card {
+  min-width: min(420px, 90vw);
+  text-align: center;
+  padding: 28px 30px 16px;
+  background: var(--c-bg);
+  border: var(--px) solid var(--c-outline);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--c-shadow);
+}
+.boot-logo {
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  letter-spacing: .06em;
+  color: var(--c-primary-dark);
+  text-shadow: 3px 3px 0 var(--c-secondary), 5px 5px 0 var(--c-shadow);
+}
+.boot-sub { font-size: .75rem; color: var(--c-muted); margin: 4px 0 18px; }
+.boot-bar { height: 16px; border: var(--px) solid var(--c-outline); border-radius: 8px; padding: 2px; background: var(--c-card); overflow: hidden; }
+.boot-bar span {
+  display: block; height: 100%; width: 40%;
+  background: repeating-linear-gradient(90deg, var(--c-primary-dark) 0 10px, var(--c-primary) 10px 14px);
+  border-radius: 4px;
+  animation: boot-slide 1s linear infinite;
+}
+@keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.boot-start { animation: blink-soft 1.6s ease-in-out infinite; }
+@keyframes blink-soft { 50% { filter: brightness(1.12); transform: translateY(-1px); } }
+.boot-error { color: var(--c-danger); }
+.boot-foot { color: var(--c-muted); margin-top: 18px; }

@@ -1,0 +1,27 @@
+Long Test in Chemistry
+Part I. Choose the letter of the correct answer.
+1. Which particle has no charge?
+a) proton
+b) neutron
+c) electron
+2. What is the atomic number of carbon?
+a) 6
+b) 12
+c) 14
+3. Which bond shares electrons?
+a) ionic
+b) covalent
+c) metallic
+Part II. Identify what is being described.
+1. A substance made of only one kind of atom.
+2. The number of protons in an atom.
+Part III. Solve the following. Show your solution.
+1. How many moles are in 36 g of water (18 g/mol)?
+2. What is the mass of 0.5 mol of NaCl (58.44 g/mol)?
+
+Answers:
+Part I. 1-b 2-a 3-b
+Part II. 1-element 2-atomic number
+Part III.
+1. n = 36 g / 18 g/mol = 2 mol
+2. m = 0.5 mol × 58.44 g/mol = 29.22 g

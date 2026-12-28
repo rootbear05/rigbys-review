@@ -1,0 +1,28 @@
+/* natural-display math editor */
+.math-input {
+  display: flex; align-items: center; min-height: 40px; padding: 4px 10px; overflow-x: auto; overflow-y: hidden;
+  cursor: text; outline: none; white-space: nowrap;
+  font-family: var(--font-lcd, monospace); font-size: 1.35rem; line-height: 1.2;
+  background: #EEF3E0; color: #2F3B2C; box-shadow: inset 0 0 0 2px #B5C29A;
+  scrollbar-width: thin;
+}
+.math-input.focused { box-shadow: inset 0 0 0 2px var(--c-primary-dark), 0 0 0 2px color-mix(in srgb, var(--c-primary) 45%, transparent); }
+.mi-placeholder { opacity: .5; font-size: .9em; }
+.mi-row { display: inline-flex; align-items: baseline; min-height: 1em; }
+.mi-row.empty { width: .7em; height: 1em; align-self: center; margin: 0 1px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #2F3B2C 45%, transparent); background: color-mix(in srgb, #fff 55%, transparent); }
+.mi-row.empty.active { box-shadow: inset 0 0 0 1.5px var(--c-primary-dark); background: #fff; }
+.mi-tok { padding: 0 .02em; }
+.mi-tok.fn { padding-right: 0; }
+.mi-pow { display: inline-flex; align-items: baseline; }
+.mi-exp { font-size: .66em; position: relative; top: -.62em; margin-left: .06em; display: inline-flex; }
+.mi-root { display: inline-flex; align-items: flex-end; margin: 0 .05em; }
+.mi-idx { font-size: .6em; align-self: flex-start; margin-right: -.35em; position: relative; top: .05em; display: inline-flex; }
+.mi-radic { font-size: 1.1em; line-height: 1; transform: scaleY(1.05); }
+.mi-rad { display: inline-flex; border-top: 2px solid currentColor; padding: .05em .12em 0 .08em; margin-left: -.05em; }
+.mi-caret { display: inline-block; width: 2px; height: 1.05em; margin: 0 -1px; background: var(--c-primary-dark); align-self: center; animation: mi-blink 1s steps(1) infinite; }
+@keyframes mi-blink { 50% { opacity: 0; } }
+[data-reduced-motion='true'] .mi-caret { animation: none; }
+.mi-view { display: inline-flex; font-family: var(--font-lcd, monospace); }
+.mi-view .mi-row.empty { display: none; }
+/* keys that insert power/root boxes: a font that has √ ⁿ ʸ ² */
+.calc-box-key, .w-calc-keys .btn { font-family: var(--font-body); font-weight: 700; font-size: 1rem; }

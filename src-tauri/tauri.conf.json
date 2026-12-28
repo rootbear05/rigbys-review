@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Rigby’s Review",
+  "version": "0.1.0",
+  "identifier": "com.studyverse.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Rigby's Review",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 380,
+        "minHeight": 560,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self' 'wasm-unsafe-eval' https://sdk.scdn.co",
+        "connect-src": "'self' ipc: http://ipc.localhost https://api.spotify.com https://accounts.spotify.com https://*.spotify.com https://*.scdn.co https://api.artic.edu https://www.artic.edu",
+        "img-src": "'self' data: blob: https://*.scdn.co https://*.spotifycdn.com https://www.artic.edu",
+        "media-src": "'self' blob: data:",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:",
+        "worker-src": "'self' blob:",
+        "frame-src": "https://sdk.scdn.co https://*.spotify.com"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico", "icons/icon.png"],
+    "shortDescription": "Turns your files into reviewers",
+    "longDescription": "Rigby's Review turns your own files into reviewers: lessons, quizzes, flashcards and solvers, with a companion, minigames and progress tracking. Everything stays on your computer.",
+    "category": "Education",
+    "windows": { "webviewInstallMode": { "type": "embedBootstrapper" } }
+  }
+}

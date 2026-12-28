@@ -1,0 +1,22 @@
+/* Flashcard Memory */
+.memory { padding: 12px; height: 100%; overflow: auto; }
+.memory-grid { --cols: 4; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 880px; margin: 8px auto 0; }
+.memory-grid[data-many] { --cols: 5; }
+.memory-card {
+  display: grid; place-items: center; min-height: 96px; aspect-ratio: 4 / 3; padding: 8px; cursor: pointer;
+  border: 2px solid var(--c-outline); border-radius: var(--radius); font: inherit; font-size: .95rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere;
+  color: var(--c-on-primary); background: repeating-linear-gradient(45deg, var(--c-primary) 0 8px, var(--c-primary-dark) 8px 10px);
+  transform: rotateY(10deg); transition: transform var(--t-med) var(--ease);
+}
+.memory-card.up { background: var(--c-card); transform: none; }
+.memory-card.got { background: color-mix(in srgb, var(--c-success) 18%, var(--c-card)); cursor: default; }
+.memory-card.term { font-weight: 700; }
+.memory-card.def { font-size: .8rem; }
+.memory-card:focus-visible { outline: 3px solid var(--c-focus, var(--c-accent)); outline-offset: 2px; }
+@media (max-width: 700px) {
+  .memory-grid, .memory-grid[data-many] { --cols: 3; gap: 8px; }
+  .memory-grid[data-icons] { --cols: 4; }
+  .memory-card { aspect-ratio: auto; min-height: 104px; padding: 5px; font-size: .82rem; }
+  .memory-card.def { font-size: .7rem; line-height: 1.2; }
+  .memory-grid[data-icons] .memory-card { min-height: 76px; }
+}

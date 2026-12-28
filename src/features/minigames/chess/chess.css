@@ -1,0 +1,109 @@
+/* Chess against Le Rigby: side panel (Le Rigby, controls, moves) and the board, which takes all the height it can. */
+.chess-app {
+  height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  gap: 16px; padding: 14px; box-sizing: border-box; overflow: hidden;
+}
+.chess-side { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.chess-main { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; min-width: 0; }
+
+/* Le Rigby and his speech */
+.chess-rival { display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 4px; }
+.chess-bubble {
+  position: relative; align-self: stretch; min-height: 3.2em; margin-bottom: 12px; padding: 8px 12px;
+  background: var(--paper-mix); box-shadow: 0 0 0 3px var(--c-outline), 4px 4px 0 3px rgba(27, 16, 34, .18);
+  font-size: .9rem; line-height: 1.35;
+}
+.chess-bubble::after { /* stepped pixel tail */
+  content: ''; position: absolute; left: 50%; bottom: -12px; width: 12px; height: 9px; transform: translateX(-50%);
+  background: linear-gradient(var(--c-outline) 0 0) 0 0 / 12px 3px no-repeat, linear-gradient(var(--paper-mix) 0 0) 3px 0 / 6px 3px no-repeat,
+    linear-gradient(var(--c-outline) 0 0) 3px 3px / 6px 3px no-repeat, linear-gradient(var(--c-outline) 0 0) 4.5px 6px / 3px 3px no-repeat;
+}
+.chess-bubble.empty { visibility: hidden; }
+.le-rigby { display: block; height: auto; margin-top: 2px; image-rendering: pixelated; }
+.le-rigby.talking { animation: lr-talk .36s steps(1) infinite; }
+@keyframes lr-talk { 50% { transform: translateY(calc(-1 * var(--P))); } }
+[data-reduced-motion='true'] .le-rigby.talking { animation: none; }
+.chess-plate { /* name plate with a little tricolour stripe underneath */
+  margin-top: -2px; padding: 3px 12px 6px; font-family: var(--font-hud); font-size: .72rem; letter-spacing: .08em;
+  color: var(--c-outline); background: var(--paper-mix) linear-gradient(90deg, #2d5aa8 0 33.3%, #fff 33.3% 66.6%, #c9453c 66.6%) bottom / 100% 4px no-repeat;
+  box-shadow: 0 0 0 3px var(--c-outline);
+}
+.chess-controls { display: flex; flex-direction: column; gap: 8px; }
+.chess-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chess-moves {
+  flex: 1; min-height: 60px; overflow: auto; margin: 0; padding: 6px 8px; list-style: none;
+  background: var(--paper-mix); box-shadow: inset 0 0 0 2px var(--c-border); font-size: .85rem; font-variant-numeric: tabular-nums;
+}
+.chess-moves li { display: grid; grid-template-columns: 2.4em 1fr 1fr; gap: 4px; padding: 1px 0; }
+.chess-moves .n { opacity: .55; }
+.chess-tray { display: flex; flex-wrap: wrap; gap: 0; min-height: 22px; }
+.chess-tray .chess-piece { width: 22px; height: 22px; }
+
+/* status line */
+.chess-status { min-height: 1.5em; font-family: var(--font-hud); font-size: .95rem; }
+.chess-status.warn { color: var(--c-danger, #c9453c); }
+
+/* the board: square, as large as the page allows */
+.chess-board-wrap { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; container-type: size; }
+.chess-board {
+  width: min(100cqw, 100cqh); aspect-ratio: 1; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+  box-shadow: 0 0 0 4px var(--c-outline), 0 0 0 10px #8a5a3b, 0 0 0 13px var(--c-outline), 8px 8px 0 13px rgba(27, 16, 34, .18);
+  margin: 13px;
+  max-width: calc(100% - 26px); max-height: calc(100% - 26px);
+}
+.chess-sq {
+  position: relative; padding: 0; border: 0; border-radius: 0; cursor: pointer; display: grid; place-items: center;
+  min-width: 0; min-height: 0; background: #f2e2c0;
+}
+.chess-sq.dark { background: #b98a5e; }
+.chess-sq:disabled { cursor: default; opacity: 1; }
+.chess-sq.last { background: #e9cf73; }
+.chess-sq.dark.last { background: #c9a64a; }
+.chess-sq.sel { background: #9fd18b; }
+.chess-sq.dark.sel { background: #79ad66; }
+.chess-sq.check { background: #e57b6a; box-shadow: inset 0 0 0 4px #b33a2c; }
+.chess-sq.dot::after { content: ''; width: 22%; height: 22%; background: rgba(27, 16, 34, .38); }
+.chess-sq.hit::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 5px rgba(201, 69, 60, .75); }
+.chess-sq:focus-visible { outline: 3px solid #2d5aa8; outline-offset: -3px; z-index: 1; }
+.chess-sq:not(:disabled):hover { filter: brightness(1.06); }
+.chess-sq .chess-piece { width: 86%; height: 86%; pointer-events: none; }
+.chess-piece { display: block; image-rendering: pixelated; }
+.chess-piece.landed { animation: chess-land .18s steps(2); }
+@keyframes chess-land { 0% { transform: translateY(-8%); } }
+.coord { position: absolute; font-family: var(--font-hud); font-size: clamp(.5rem, 1.6cqmin, .72rem); line-height: 1; opacity: .7; pointer-events: none; }
+.coord.f { right: 3px; bottom: 2px; }
+.coord.r { left: 3px; top: 3px; }
+.chess-sq.light .coord { color: #8a5a3b; }
+.chess-sq.dark .coord { color: #fbefd8; }
+
+/* promotion picker and the end-of-game card float over the board */
+.chess-promo, .chess-over {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 18px;
+  background: var(--paper); box-shadow: 0 0 0 4px var(--c-outline), 8px 8px 0 4px rgba(27, 16, 34, .25); text-align: center;
+}
+.chess-promo-btn { width: 58px; height: 58px; padding: 4px; border: 0; background: #f2e2c0; box-shadow: 0 0 0 3px var(--c-outline); cursor: pointer; }
+.chess-promo-btn:hover, .chess-promo-btn:focus-visible { background: #9fd18b; }
+.chess-promo-btn .chess-piece { width: 100%; height: 100%; }
+.chess-over strong { font-size: 1.3rem; }
+.chess-over.won { background: var(--paper-note); }
+
+/* desktop game page: keep the board clear of Rigby in the bottom-right corner, and of what he says if there is room */
+@media (min-width: 1100px) { body:has(.companion-dock) .game-main .chess-app { padding-right: clamp(140px, 100vw - 1090px, 272px); } }
+
+[data-reduced-motion='true'] .chess-piece.landed { animation: none; }
+
+/* narrow windows and phones: Le Rigby on top, board below */
+@media (max-width: 760px) {
+  .chess-app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); overflow: auto; padding: 10px; gap: 10px; }
+  .chess-side { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start; }
+  .chess-rival { display: contents; }
+  .chess-bubble { grid-column: 1 / -1; grid-row: 1; font-size: .82rem; min-height: 0; margin-bottom: 8px; }
+  .chess-bubble::after { left: 46px; }
+  .chess-rival .le-rigby { grid-column: 1; grid-row: 2; justify-self: center; }
+  .chess-plate { grid-column: 1; grid-row: 3; justify-self: center; }
+  .chess-controls { grid-column: 2; grid-row: 2 / span 2; }
+  .chess-side > .chess-tray { grid-column: 1 / -1; }
+  .chess-moves { display: none; }
+  .chess-main { min-height: min(100vw, 70vh); }
+}

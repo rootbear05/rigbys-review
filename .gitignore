@@ -1,0 +1,40 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# Capacitor native projects (regenerate with `npx cap add android|ios`)
+android/
+ios/
+
+# Personal study materials are yours: they are not committed by default.
+materials/references/**/*
+!materials/references/**/
+!materials/references/**/README.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
+test-results/
+playwright-report/
+
+# Safety copies
+backups/
+
+# build caches
+*.tsbuildinfo
+
+# personal pictures, and every build except the clean installer
+materials/arts/
+release/*
+!release/Rigbys-Review-Setup.exe

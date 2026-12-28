@@ -1,0 +1,71 @@
+/* Ask Rigby: the floating guide panel and the search inside it. */
+.guide-panel {
+  position: fixed; right: 14px; bottom: 236px; z-index: 8700;
+  width: min(380px, calc(100vw - 28px)); max-height: calc(100vh - 300px); min-height: 220px;
+  display: flex; flex-direction: column;
+  background: var(--c-bg); border: var(--px) solid var(--c-outline); border-radius: var(--radius);
+  box-shadow: var(--shadow-hard); animation: guide-in var(--t-med) var(--ease);
+}
+@keyframes guide-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+/* on a study page Rigby lives in the side rail, so the panel sits over the page instead */
+body:has(.study-page:not(.no-rail)) .guide-panel { right: calc(clamp(260px, 24vw, 340px) + 16px); bottom: 16px; max-height: calc(100vh - 110px); }
+.guide-head {
+  display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 6px;
+  border-bottom: var(--px) solid var(--c-border); background: var(--c-window);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.guide-face {
+  width: 48px; height: 48px; flex: none; overflow: hidden; border-radius: 50%;
+  background: var(--c-panel); box-shadow: 0 0 0 var(--px) var(--c-outline); display: grid; place-items: start center;
+}
+.guide-face .companion-sprite { margin-top: -2px; }
+.guide-body { overflow: auto; padding: 10px; min-height: 0; }
+
+.guide-search, .guide-detail { display: flex; flex-direction: column; gap: 8px; }
+.guide-input-row { display: flex; gap: 6px; }
+.guide-hint { margin: -2px 2px 0; }
+.guide-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.guide-result {
+  width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+  padding: 7px 9px; font: inherit; color: var(--c-text);
+  background: var(--c-card); border: var(--px) solid var(--c-border); border-radius: var(--radius-sm);
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast);
+}
+.guide-result:hover, .guide-result:focus-visible { border-color: var(--c-outline); transform: translateX(2px); }
+.guide-result-title { font-size: .9rem; line-height: 1.25; }
+.guide-tag {
+  flex: none; font-family: var(--font-hud); font-size: .62rem; letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 5px; border-radius: 3px; background: var(--c-secondary); color: var(--c-text);
+}
+.guide-tag.g-learn { background: color-mix(in srgb, var(--c-info) 30%, var(--c-card)); }
+.guide-tag.g-tools { background: color-mix(in srgb, var(--c-success) 30%, var(--c-card)); }
+.guide-tag.g-play { background: color-mix(in srgb, var(--c-warning) 35%, var(--c-card)); }
+.guide-tag.g-you { background: color-mix(in srgb, var(--c-accent) 30%, var(--c-card)); }
+.guide-tag.g-rigby { background: color-mix(in srgb, var(--c-primary) 30%, var(--c-card)); }
+.guide-all { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.guide-all > .btn { align-self: flex-start; }
+.guide-group-name { margin: 6px 2px 2px; opacity: .75; }
+
+.guide-back { align-self: flex-start; }
+.guide-title { margin: 0; font-size: 1.02rem; }
+.guide-text { margin: 0; line-height: 1.45; }
+.guide-steps { margin: 2px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; font-size: .9rem; }
+.guide-actions { margin-top: 4px; }
+
+/* the little ? that opens the guide */
+.guide-open-btn { font-weight: 700; min-width: 2.2em; }
+.dock-ask {
+  pointer-events: auto; position: absolute; right: 8px; top: -10px; z-index: 2;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;
+  font: 700 .95rem var(--font-hud); color: var(--c-on-primary); background: var(--c-primary);
+  border: var(--px) solid var(--c-outline); box-shadow: var(--shadow-hard);
+  transition: transform var(--t-fast) var(--ease);
+}
+.dock-ask:hover { transform: scale(1.1) rotate(-8deg); }
+
+@media (max-width: 760px) {
+  .guide-panel, body:has(.study-page:not(.no-rail)) .guide-panel {
+    left: 8px; right: 8px; top: calc(8px + env(safe-area-inset-top, 0px)); bottom: auto; width: auto; max-height: 62vh;
+  }
+}
+[data-reduced-motion='true'] .guide-panel { animation: none; }

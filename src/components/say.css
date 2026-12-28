@@ -1,0 +1,26 @@
+/* a piece of a printed page in the middle of a text: its shape is a mask, its colour is the colour of the text */
+.cut {
+  display: inline-block;
+  max-width: 100%;
+  background: currentColor;
+  -webkit-mask: none center / 100% 100% no-repeat;
+  mask: none center / 100% 100% no-repeat;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.cut.wait { background: color-mix(in srgb, currentColor 10%, transparent); border-radius: 3px; }
+.cut-lost { font-style: italic; opacity: 0.85; }
+@media (forced-colors: active) { .cut { background: CanvasText; } }
+
+/* a small name under the line must not push the lines apart */
+sub { font-size: .74em; line-height: 0; }
+
+/* a formula on a line of its own */
+.formula.printed { display: flex; align-items: center; gap: 14px; padding: 10px 14px; font-family: inherit; white-space: normal; }
+.printed-f { flex: 1; min-width: 0; text-align: center; }
+.printed-n { flex: none; font-size: .84em; }
+/* one long formula line may be wider than a phone: it shrinks, but never below what can be read */
+.printed-f > .cut { max-width: none; }
+@media (max-width: 760px) { .formula.printed { padding: 10px; gap: 8px; } .printed-f { text-align: start; } }
+.cut-key { gap: 4px 14px; margin-top: 4px; }
